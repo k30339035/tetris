@@ -1,0 +1,234 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #0d1016;
+}
+
+#renderCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#tetrisUI {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.5rem;
+  pointer-events: none;
+  color: #e2e8f0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  z-index: 10;
+}
+
+.tetris-row {
+  display: flex;
+  gap: 2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+#tetrisTimer { color: #93c5fd; }
+#tetrisScore { color: #86efac; }
+#tetrisPoint { color: #fcd34d; }
+#tetrisStage { color: #f9a8d4; }
+#tetrisShotTimer { color: #fca5a5; }
+
+.tetris-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  max-width: min(46rem, 100%);
+  line-height: 1.4;
+}
+
+.tetris-touch-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+  gap: 1rem;
+}
+
+.touch-pad,
+.touch-actions {
+  pointer-events: auto;
+}
+
+.touch-pad {
+  position: relative;
+  width: min(42vw, 12rem);
+  aspect-ratio: 1;
+}
+
+.touch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+  width: min(34vw, 9rem);
+}
+
+.touch-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(17, 24, 39, 0.7);
+  color: #f8fafc;
+  border-radius: 18px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.touch-btn:active {
+  transform: scale(0.96);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.touch-up,
+.touch-left,
+.touch-right,
+.touch-down {
+  position: absolute;
+  width: 32%;
+  height: 32%;
+}
+
+.touch-up { top: 0; left: 34%; }
+.touch-left { left: 0; top: 34%; }
+.touch-right { right: 0; top: 34%; }
+.touch-down { bottom: 0; left: 34%; }
+
+.touch-rotate {
+  min-height: 3.6rem;
+}
+
+.touch-fire {
+  min-height: 4.4rem;
+  background: rgba(234, 88, 12, 0.82);
+  border-color: rgba(251, 146, 60, 0.55);
+}
+
+.tetris-gameover {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  font-size: 1.5rem;
+  gap: 0.5rem;
+  pointer-events: auto; /* 부모(#tetrisUI)가 none이라 레이어·버튼 클릭 가능하도록 */
+}
+.tetris-gameover[hidden] {
+  display: none;
+  pointer-events: none;
+}
+
+.tetris-gameover p { margin: 0; }
+#tetrisFinalScore { font-size: 2rem; color: #86efac; }
+
+.tetris-restart-btn {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f1316;
+  background: #86efac;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.tetris-restart-btn:hover { background: #4ade80; }
+.tetris-restart-btn:active { transform: scale(0.98); }
+
+.tetris-record-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.8rem 1rem;
+  min-width: 5.5rem;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 999px;
+  background: rgba(127, 29, 29, 0.84);
+  color: #fff1f2;
+  font-size: 0.95rem;
+  font-weight: 700;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.tetris-record-btn[data-recording="true"] {
+  background: rgba(220, 38, 38, 0.95);
+}
+
+@media (min-width: 901px) {
+  .tetris-touch-controls {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  #tetrisUI {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .tetris-row {
+    gap: 1rem;
+    font-size: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .tetris-hint {
+    font-size: 0.72rem;
+    max-width: calc(100% - 0.5rem);
+    padding-right: 0.5rem;
+  }
+
+  .tetris-record-btn {
+    right: 0.85rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 540px) and (orientation: portrait) {
+  .tetris-touch-controls {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+
+  .touch-pad {
+    width: 44vw;
+  }
+
+  .touch-actions {
+    width: 30vw;
+  }
+
+  .touch-btn {
+    border-radius: 16px;
+  }
+
+  .tetris-record-btn {
+    bottom: calc(8rem + env(safe-area-inset-bottom));
+    min-width: 4.8rem;
+    padding: 0.7rem 0.9rem;
+  }
+}

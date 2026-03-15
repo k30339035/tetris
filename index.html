@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D 테트리스 - 발사해서 붙이기</title>
+  </head>
+  <body>
+    <canvas id="renderCanvas"></canvas>
+    <div id="tetrisUI">
+      <div class="tetris-row">
+        <span id="tetrisTimer">3:00</span>
+        <span id="tetrisScore">0 칸</span>
+        <span id="tetrisPoint">Point 0</span>
+        <span id="tetrisStage">Stage 1</span>
+        <span id="tetrisShotTimer">10s</span>
+      </div>
+      <p class="tetris-hint">PC: 방향키/WASD 이동 · Q/E/Z/X 회전 · Space 발사 | 모바일: 하단 버튼으로 이동/회전/발사</p>
+      <div id="tetrisTouchControls" class="tetris-touch-controls" aria-label="모바일 조작">
+        <div class="touch-pad">
+          <button type="button" class="touch-btn touch-up" data-action="move-up">▲</button>
+          <button type="button" class="touch-btn touch-left" data-action="move-left">◀</button>
+          <button type="button" class="touch-btn touch-right" data-action="move-right">▶</button>
+          <button type="button" class="touch-btn touch-down" data-action="move-down">▼</button>
+        </div>
+        <div class="touch-actions">
+          <button type="button" class="touch-btn touch-rotate" data-action="rotate-left">↺</button>
+          <button type="button" class="touch-btn touch-rotate" data-action="rotate-right">↻</button>
+          <button type="button" class="touch-btn touch-fire" data-action="shoot">FIRE</button>
+        </div>
+      </div>
+      <div id="tetrisGameOver" class="tetris-gameover" hidden>
+        <p>시간 종료!</p>
+        <p id="tetrisFinalScore">0 칸</p>
+        <button type="button" id="tetrisRestartBtn" class="tetris-restart-btn">다음 칸 · 다시 시작</button>
+      </div>
+      <button type="button" id="tetrisRecordBtn" class="tetris-record-btn">REC</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
